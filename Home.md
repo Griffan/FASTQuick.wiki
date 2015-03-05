@@ -52,6 +52,7 @@ Since we are now in example directory, we type:
 ../src/FASTQuick index --vcf hapmap.vcf --dbsnp dbsnp.vcf.gz  --ref hs37d5.fa --mask 20141007.all.strict_mask.fasta --index_prefix NA12878
 ```
 This would generate a bunch of index files starting with prefix “NA12878_reduced_ref”, these files include:
+```
 NA12878.FASTQuick.fa.bed
 NA12878.FASTQuick.fa.fai
 NA12878.FASTQuick.fa.rbwt
@@ -67,15 +68,19 @@ NA12878.FASTQuick.fa.dpSNP.subset.vcf
 NA12878.FASTQuick.fa.pac
 NA12878.FASTQuick.fa.rollhash
 NA12878.FASTQuick.fa.sa
+```
 These files could be reused once your have generated.
 
 2.	Summarize basic statistics 
 Next, we can type:
+
 ```
 ../src/FASTQuick align  --index_prefix NA12878
 --fq_list NA12878.fq.list --prefix NA12878_output
 ```
+
 This would generate files that you needed for analysis, including:
+```
 NA12878_output.bam
 NA12878_output.EmpCycleDist
 NA12878_output.GCDist
@@ -88,28 +93,31 @@ NA12878_output.InsertSizeDist
 NA12878_output.likelihood
 NA12878_output.Pileup.gz.tbi
 NA12878_output.summary
-
+```
 Most of these files’ name are self-explanatory, and later we would generate graphical report to help you better understand these result.
 
 3.	Estimate population identity
 Next, to estimate this sample’s population identity, we can type
 ```
-../src/FASTQuick pop --UD resource/hapmap.dat.UD --PC resource/hapmap.dat.V --mu resource/hapmap.dat.mu --gl NA12878_output.likelihood
---bed resource/choose.bed.post.bed.allele.bed
+../src/FASTQuick pop --UD resource/hapmap.dat.UD --PC resource/hapmap.dat.V --mu resource/hapmap.dat.mu --gl NA12878_output.likelihood --bed resource/choose.bed.post.bed.allele.bed
 ```
 After it finishes, it would print estimated PC coordinates, PC1, PC2 into stdout, like this:
+
 ```
 PCs in OptimizaLLK():
 	PC1:0.153434		PC2:-0.0789454
 ```
+
 These two values are useful when visualizing the distance of this sample from populations in step 5.
 
 4.	Estimate possible sample contamination
 For this step, you only need to specify the prefix of your output prefix specified in step 2:
+
 ```
 ../src/FASTQuick con --prefix NA12878_output
 ```
-	This would generate the mixing status at the end of stdout ouput.
+
+This would generate the mixing status at the end of stdout out put.
 
 5.	Generate graphical report
 We also provide a set of auxiliary tools to visualize these results. You can find them in ../bin/ directory.
