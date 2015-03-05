@@ -34,15 +34,35 @@ See also FASTQuick FAQs below.
 ![](https://www.dropbox.com/s/cf13wiku57xodax/workflow2.png?raw=1)
 
 ###FASTQuick Setup
+
 1.	You can refer to [https://github.com/Griffan/FASTQuick] or [http://griffan.github.io/FASTQuick/] to download zip source code. Alternatively, you can directly use ‘git clone --recrusive https://github.com/Griffan/FASTQuick.git’ to recursively clone the github repo, which is recommended for the reason that you can easily update with new patches and it is library dependency free.
-2.	Enter you the top level or source directory, type:
-‘./configure’
+
+2.	Enter the top level or source directory, type:
+
+```
+./configure
+```
+
 This would generate make files depending on your environmental variables.
+
 3.	Now you can make all the source code at top level directory, type:
-‘make’
+
+```
+make
+```
+
 This step could take a certain amount of time depending on your machine. If no error prompted at the end of compiling output on your screen, you can now use example files for a test run.
+
 4.	Enter the example directory, type
-‘sh run.sh’ or ‘bash run.sh’
+
+```
+sh run.sh
+``` 
+or
+```
+bash run.sh
+```
+
 If everything goes right, you would see ‘Test done successfully.’
 
 
@@ -55,6 +75,7 @@ dbSNP Variant Sites:
 repeat mask region:
 
 1.	Build index 
+
 Since we are now in example directory, we type:
 ```
 ../src/FASTQuick index --vcf hapmap.vcf --dbsnp dbsnp.vcf.gz  --ref hs37d5.fa --mask 20141007.all.strict_mask.fasta --index_prefix NA12878
@@ -80,6 +101,7 @@ NA12878.FASTQuick.fa.sa
 These files could be reused once your have generated.
 
 2.	Summarize basic statistics 
+
 Next, we can type:
 
 ```
@@ -104,6 +126,7 @@ NA12878_output.summary
 Most of these files’ name are self-explanatory, and later we would generate graphical report to help you better understand these result.
 
 3.	Estimate population identity
+
 Next, to estimate this sample’s population identity, we can type
 ```
 ../src/FASTQuick pop --UD resource/hapmap.dat.UD --PC resource/hapmap.dat.V --mu resource/hapmap.dat.mu --gl NA12878_output.likelihood --bed resource/choose.bed.post.bed.allele.bed
@@ -118,6 +141,7 @@ PCs in OptimizaLLK():
 These two values are useful when visualizing the distance of this sample from populations in step 5.
 
 4.	Estimate possible sample contamination
+
 For this step, you only need to specify the prefix of your output prefix specified in step 2:
 
 ```
@@ -127,6 +151,7 @@ For this step, you only need to specify the prefix of your output prefix specifi
 This would generate the mixing status at the end of stdout out put.
 
 5.	Generate graphical report
+
 We also provide a set of auxiliary tools to visualize these results. You can find them in ../bin/ directory.
 ```
 perl ../bin/test.a11.plot.pc.maps.pl NA12878_test 0.153434 -0.0789454
@@ -144,8 +169,11 @@ to generate summary report of most of the statistics.
 
 
 ###Advanced Topic
+
 1.	Generate you own selected sites. 
-Under certain circumstances, you would probably want to use your own selected variant sites. We also provide you tools in bin directory. The script bin/generate_new_matrix.sh is designed to generate everything you need to replace what you have now in the resource directory. For further details, you may refer the readme of the script: generate_new_matrix.sh
+Under certain circumstances, you would probably want to use your own selected variant sites. We also provide you tools in bin directory. If you want to generate randomly selected variant sites, it's recommended that you shuffle the input hapmap vcf file by using linux shuff command.
+2.      Generate population identity estimation matrices.
+The script bin/generate_new_matrix.sh is designed to generate everything you need to replace what you have now in the resource directory. For further details, you may refer the readme of the script: generate_new_matrix.sh
 
 
 ###FAQ
