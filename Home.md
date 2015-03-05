@@ -1,6 +1,13 @@
 Welcome to the FASTQuick wiki!
 
 ###Contents
+- [FASTQuick Introduction](#fastquick-introduction)
+- [Getting Help with FASTQuick](#getting-help-with-fastquick)
+- [General Workflow of FASTQuick](#general-workflow-of-fastquick)
+- [FASTQuick Setup](#fastquick-setup)
+- [A short tutorial of FASTQuick](#a-short-tutorial-of-fastquick)
+- [Advanced Topic](#advanced-topic)
+- [FAQ](#faq)
 
 ###FASTQuick Introduction
 
@@ -140,5 +147,4 @@ Under certain circumstances, you would probably want to use your own selected va
 
 
 ###FAQ
-
 
