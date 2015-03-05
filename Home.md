@@ -38,7 +38,7 @@ See also FASTQuick FAQs below.
 1 You can refer to [https://github.com/Griffan/FASTQuick] or [http://griffan.github.io/FASTQuick/] to download zip source code. 
 Alternatively, you can directly use 
 ```
-git clone --recrusive https://github.com/Griffan/FASTQuick.git
+git clone --recursive https://github.com/Griffan/FASTQuick.git
 ``` 
 to recursively clone the github repo, which is recommended for the reason that you can easily update with new patches and it is library dependency free.
 
