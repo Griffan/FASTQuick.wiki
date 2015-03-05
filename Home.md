@@ -64,6 +64,7 @@ bash run.sh
 ```
 
 If everything goes right, you would see ‘Test done successfully.’
+Also, if you are trying to wrap your self a one-stop script to run all the steps, you just need to wrap up them one by one like this test run shell script did.
 
 
 ###A short tutorial of FASTQuick
