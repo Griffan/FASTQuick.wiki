@@ -35,14 +35,14 @@ See also FASTQuick FAQs below.
 
 ###FASTQuick Setup
 
-1.	You can refer to [https://github.com/Griffan/FASTQuick] or [http://griffan.github.io/FASTQuick/] to download zip source code. 
+1 You can refer to [https://github.com/Griffan/FASTQuick] or [http://griffan.github.io/FASTQuick/] to download zip source code. 
 Alternatively, you can directly use 
 ```
 git clone --recrusive https://github.com/Griffan/FASTQuick.git
 ``` 
 to recursively clone the github repo, which is recommended for the reason that you can easily update with new patches and it is library dependency free.
 
-2.	Enter the top level or source directory, type:
+2 Enter the top level or source directory, type:
 
 ```
 ./configure
@@ -50,7 +50,7 @@ to recursively clone the github repo, which is recommended for the reason that y
 
 This would generate make files depending on your environmental variables.
 
-3.	Now you can make all the source code at top level directory, type:
+3 Now you can make all the source code at top level directory, type:
 
 ```
 make
@@ -58,7 +58,7 @@ make
 
 This step could take a certain amount of time depending on your machine. If no error prompted at the end of compiling output on your screen, you can now use example files for a test run.
 
-4.	Enter the example directory, type
+4 Enter the example directory, type
 
 ```
 sh run.sh
