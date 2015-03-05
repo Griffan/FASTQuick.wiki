@@ -171,8 +171,10 @@ to generate summary report of most of the statistics.
 ###Advanced Topic
 
 1.	Generate you own selected sites. 
+
 Under certain circumstances, you would probably want to use your own selected variant sites. We also provide you tools in bin directory. If you want to generate randomly selected variant sites, it's recommended that you shuffle the input hapmap vcf file by using linux shuff command.
 2.      Generate population identity estimation matrices.
+
 The script bin/generate_new_matrix.sh is designed to generate everything you need to replace what you have now in the resource directory. For further details, you may refer the readme of the script: generate_new_matrix.sh
 
 
