@@ -83,8 +83,7 @@ These files could be reused once your have generated.
 Next, we can type:
 
 ```
-../src/FASTQuick align  --index_prefix NA12878
---fq_list NA12878.fq.list --prefix NA12878_output
+../src/FASTQuick align  --index_prefix NA12878 --fq_list NA12878.fq.list --prefix NA12878_output
 ```
 
 This would generate files that you needed for analysis, including:
