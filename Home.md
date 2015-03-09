@@ -80,7 +80,7 @@ Hapmap3 Variant Sites:
 dbSNP Variant Sites:
 repeat mask region:
 
-1.	Build index 
+1	Build index 
 
 Since we are now in example directory, we type:
 ```
@@ -106,7 +106,7 @@ NA12878.FASTQuick.fa.sa
 ```
 These files could be reused once your have generated.
 
-2.	Summarize basic statistics 
+2	Summarize basic statistics 
 
 Next, we can type:
 
@@ -131,7 +131,7 @@ NA12878_output.summary
 ```
 Most of these files’ name are self-explanatory, and later we would generate graphical report to help you better understand these result.
 
-3.	Estimate population identity
+3	Estimate population identity
 
 Next, to estimate this sample’s population identity, we can type
 ```
@@ -146,7 +146,7 @@ PCs in OptimizaLLK():
 
 These two values are useful when visualizing the distance of this sample from populations in step 5.
 
-4.	Estimate possible sample contamination
+4	Estimate possible sample contamination
 
 For this step, you only need to specify the prefix of your output prefix specified in step 2:
 
@@ -156,7 +156,7 @@ For this step, you only need to specify the prefix of your output prefix specifi
 
 This would generate the mixing status at the end of stdout out put.
 
-5.	Generate graphical report
+5	Generate graphical report
 
 We also provide a set of auxiliary tools to visualize these results. You can find them in ../bin/ directory.
 ```
@@ -176,11 +176,11 @@ to generate summary report of most of the statistics.
 
 ###Advanced Topic
 
-1.	Generate you own selected sites. 
+1	Generate you own selected sites. 
 
 Under certain circumstances, you would probably want to use your own selected variant sites. We also provide you tools in bin directory. If you want to generate randomly selected variant sites, it's recommended that you shuffle the input hapmap vcf file by using linux shuff command.
 
-2.      Generate population identity estimation matrices.
+2      Generate population identity estimation matrices.
 
 The script bin/generate_new_matrix.sh is designed to generate everything you need to replace what you have now in the resource directory. For further details, you may refer the readme of the script: generate_new_matrix.sh
 
