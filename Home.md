@@ -84,7 +84,7 @@ repeat mask region:
 
 Since we are now in example directory, we type:
 ```
-../src/FASTQuick index --vcf hapmap.vcf --dbsnp dbsnp.vcf.gz  --ref hs37d5.fa --mask 20141007.all.strict_mask.fasta --index_prefix NA12878
+../src/FASTQuick index --siteVCF hapmap.vcf --dbsnpVCF dbsnp.vcf.gz  --ref hs37d5.fa --mask 20141007.all.strict_mask.fasta --out_idx_prefix NA12878
 ```
 This would generate a bunch of index files starting with prefix “NA12878_reduced_ref”, these files include:
 ```
@@ -111,7 +111,7 @@ These files could be reused once your have generated.
 Next, we can type:
 
 ```
-../src/FASTQuick align  --index_prefix NA12878 --fq_list NA12878.fq.list --prefix NA12878_output
+../src/FASTQuick align  --in_idx_prefix NA12878 --fq_list NA12878.fq.list --out_prefix NA12878_output
 ```
 
 This would generate files that you needed for analysis, including:
@@ -151,7 +151,7 @@ These two values are useful when visualizing the distance of this sample from po
 For this step, you only need to specify the prefix of your output prefix specified in step 2:
 
 ```
-../src/FASTQuick con --prefix NA12878_output
+../src/FASTQuick con --in_prefix NA12878_output
 ```
 
 This would generate the mixing status at the end of stdout out put.
