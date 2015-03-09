@@ -148,10 +148,10 @@ These two values are useful when visualizing the distance of this sample from po
 
 4	Estimate possible sample contamination
 
-For this step, you only need to specify the prefix of your output prefix specified in step 2:
+For this step, you need to specify the prefix of your:1 index output prefix; 2 step two result output prefix:
 
 ```
-../src/FASTQuick con --in_prefix NA12878_output
+../src/FASTQuick con --in_idx_prefix NA12878_index --in_prefix NA12878_output
 ```
 
 This would generate the mixing status at the end of stdout out put.
