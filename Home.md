@@ -135,7 +135,8 @@ Most of these files’ name are self-explanatory, and later we would generate gr
 
 Next, to estimate this sample’s population identity, we can type
 ```
-../src/FASTQuick pop --UD resource/hapmap.dat.UD --PC resource/hapmap.dat.V --mu resource/hapmap.dat.mu --gl NA12878_output.likelihood --bed resource/choose.bed.post.bed.allele.bed
+../src/FASTQuick pop --SVD_prefix resource/hapmap.dat --pileup NA12878.Pileup.gz --BED resource/choose.bed.post.bed.allele.bed
+
 ```
 After it finishes, it would print estimated PC coordinates, PC1, PC2 into stdout, like this:
 
@@ -151,7 +152,8 @@ These two values are useful when visualizing the distance of this sample from po
 For this step, you need to specify the prefix of your:1 index output prefix; 2 step two result output prefix:
 
 ```
-../src/FASTQuick con --in_idx_prefix NA12878_index --in_prefix NA12878_output
+../src/FASTQuick con --SVD_prefix resource/hapmap.dat --pileup NA12878.Pileup.gz --BED resource/choose.bed.post.bed.allele.bed
+
 ```
 
 This would generate the mixing status at the end of stdout out put.
