@@ -79,18 +79,18 @@ Before we start, we need several database files. You can either use the ones we 
 1000 genome hg19 reference:
 [ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/phase2_reference_assembly_sequence/hs37d5.fa.gz]
 
-Hapmap3 Variant Sites:
-
-dbSNP Variant Sites:[ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp//technical/reference/dbsnp132_20101103.vcf.gz]
+dbSNP Variant Sites:
+[ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp//technical/reference/dbsnp132_20101103.vcf.gz]
 
 repeat mask region:
+[ftp://hgdownload.cse.ucsc.edu//apache/htdocs/goldenPath/hg19/bigZips/chromFaMasked.tar.gz]
 
 
-1	Build index 
+**1	Build index 
 
 Since we are now in example directory, we type:
 ```
-../src/FASTQuick index --siteVCF hapmap.vcf --dbsnpVCF dbsnp.vcf.gz  --ref hs37d5.fa --mask 20141007.all.strict_mask.fasta --out_idx_prefix NA12878
+../src/FASTQuick index --siteVCF hapmap.vcf --dbsnpVCF dbsnp.vcf.gz  --ref hs37d5.fa --mask 20141007.all.strict_mask.fasta --out_index_prefix NA12878
 ```
 This would generate a bunch of index files starting with prefix “NA12878_reduced_ref”, these files include:
 ```
@@ -112,12 +112,12 @@ NA12878.FASTQuick.fa.sa
 ```
 These files could be reused once your have generated.
 
-2	Summarize basic statistics 
+**2	Summarize basic statistics 
 
 Next, we can type:
 
 ```
-../src/FASTQuick align  --in_idx_prefix NA12878 --fq_list NA12878.fq.list --out_prefix NA12878_output
+../src/FASTQuick align  --in_index_prefix NA12878 --fq_list NA12878.fq.list --out_prefix NA12878_output
 ```
 
 This would generate files that you needed for analysis, including:
@@ -130,7 +130,8 @@ NA12878_output.Pileup.gz
 NA12878_output.SexChromInfo
 NA12878_output.DepthDist
 NA12878_output.EmpRepDist
-NA12878_output.InsertSizeDist
+NA12878_output.RawInsertSizeDist
+NA12878_output.AdjustedInsertSizeDist
 NA12878_output.likelihood
 NA12878_output.Pileup.gz.tbi
 NA12878_output.summary
@@ -141,7 +142,7 @@ Most of these files’ name are self-explanatory, and later we would generate gr
 
 Next, to estimate this sample’s population identity, we can type
 ```
-../src/FASTQuick pop --SVD_prefix resource/hapmap.dat --pileup NA12878.Pileup.gz --BED resource/choose.bed.post.bed.allele.bed
+../src/FASTQuick pop --SVD_prefix resource/hapmap_3.3.b37.dat --pileup NA12878.Pileup.gz --BED resource/choose.bed
 
 ```
 After it finishes, it would print estimated PC coordinates, PC1, PC2 into stdout, like this:
@@ -151,24 +152,24 @@ PCs in OptimizaLLK():
 	PC1:0.153434		PC2:-0.0789454
 ```
 
-These two values are useful when visualizing the distance of this sample from populations in step 5.
+These two values are shown in `stdout` and are useful when visualizing the distance of this sample from populations in step 5.
 
 4	Estimate possible sample contamination
 
 For this step, you need to specify the prefix of your:1 index output prefix; 2 step two result output prefix:
 
 ```
-../src/FASTQuick con --SVD_prefix resource/hapmap.dat --pileup NA12878.Pileup.gz --BED resource/choose.bed.post.bed.allele.bed
+../src/FASTQuick con --SVD_prefix resource/hapmap.dat --pileup NA12878.Pileup.gz --BED resource/choose.bed —out test
 
 ```
 
-This would generate the mixing status at the end of stdout out put.
+This would generate the mixing status at the end of stdout out put. The value following fMix is the estimated contamination level.
 
 5	Generate graphical report
 
 We also provide a set of auxiliary tools to visualize these results. You can find them in ../bin/ directory.
 ```
-perl ../bin/test.a11.plot.pc.maps.pl NA12878_test 0.153434 -0.0789454
+perl ../bin/PCA.plot.pl NA12878_test 0.153434 -0.0789454
 ```
 This would generate a figure looks like this:
  
