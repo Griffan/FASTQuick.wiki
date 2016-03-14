@@ -38,7 +38,7 @@ See also FASTQuick FAQs below.
 1 You can refer to [https://github.com/Griffan/FASTQuick] or [http://griffan.github.io/FASTQuick/] to download zip source code. 
 Alternatively, you can directly use 
 ```
-git clone --recursive https://github.com/Griffan/FASTQuick.git
+git clone https://github.com/Griffan/FASTQuick.git
 ``` 
 to recursively clone the github repo, which is recommended for the reason that you can easily update with new patches and it is library dependency free.
 
@@ -73,12 +73,14 @@ Also, if you are trying to wrap your self a one-stop script to run all the steps
 
 
 ###A short tutorial of FASTQuick
-We prepare you with an example directory and a resource directory in the top level source code directory. After you’ve done ‘make’ step, now you can enter example directory.
-Before we start, we need to download several database files (could use wget url):
-1000 genome Phase3 reference:
-Hapmap3 Variant Sites:
-dbSNP Variant Sites:
+We have prepared an example directory and a resource directory for you in the top level source code directory. After you’ve done ‘make’ step, you can enter example directory for test run.
+Before we start, we need several database files. You can either use the ones we prepared in **resource directory** or you can down load from following links(could use `wget url`):
+
+1000 genome hg19 reference:[ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/phase2_reference_assembly_sequence/hs37d5.fa.gz]
+Hapmap3 Variant Sites:[]
+dbSNP Variant Sites:[ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp//technical/reference/dbsnp132_20101103.vcf.gz]
 repeat mask region:
+
 
 1	Build index 
 
