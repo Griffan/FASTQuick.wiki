@@ -76,9 +76,13 @@ Also, if you are trying to wrap your self a one-stop script to run all the steps
 We have prepared an example directory and a resource directory for you in the top level source code directory. After you’ve done ‘make’ step, you can enter example directory for test run.
 Before we start, we need several database files. You can either use the ones we prepared in **resource directory** or you can down load from following links(could use `wget url`):
 
-1000 genome hg19 reference:[ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/phase2_reference_assembly_sequence/hs37d5.fa.gz]
-Hapmap3 Variant Sites:[]
+1000 genome hg19 reference:
+[ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/phase2_reference_assembly_sequence/hs37d5.fa.gz]
+
+Hapmap3 Variant Sites:
+
 dbSNP Variant Sites:[ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp//technical/reference/dbsnp132_20101103.vcf.gz]
+
 repeat mask region:
 
 
