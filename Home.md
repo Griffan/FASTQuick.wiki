@@ -76,17 +76,17 @@ Also, if you are trying to wrap your self a one-stop script to run all the steps
 We have prepared an example directory and a resource directory for you in the top level source code directory. After you’ve done ‘make’ step, you can enter example directory for test run.
 Before we start, we need several database files. You can either use the ones we prepared in **resource directory** or you can down load from following links(could use `wget url`):
 
-1000 genome hg19 reference:
-[ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/phase2_reference_assembly_sequence/hs37d5.fa.gz]
+[1000 genome hg19 reference]
+(ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/phase2_reference_assembly_sequence/hs37d5.fa.gz)
 
-dbSNP Variant Sites:
-[ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp//technical/reference/dbsnp132_20101103.vcf.gz]
+[dbSNP Variant Sites]
+(ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp//technical/reference/dbsnp132_20101103.vcf.gz)
 
-repeat mask region:
-[ftp://hgdownload.cse.ucsc.edu//apache/htdocs/goldenPath/hg19/bigZips/chromFaMasked.tar.gz]
+[repeat mask region]
+(ftp://hgdownload.cse.ucsc.edu//apache/htdocs/goldenPath/hg19/bigZips/chromFaMasked.tar.gz)
 
 
-**1	Build index 
+**1	Build index** 
 
 Since we are now in example directory, we type:
 ```
@@ -112,7 +112,7 @@ NA12878.FASTQuick.fa.sa
 ```
 These files could be reused once your have generated.
 
-**2	Summarize basic statistics 
+**2	Summarize basic statistics** 
 
 Next, we can type:
 
@@ -138,7 +138,7 @@ NA12878_output.summary
 ```
 Most of these files’ name are self-explanatory, and later we would generate graphical report to help you better understand these result.
 
-3	Estimate population identity
+**3	Estimate population identity**
 
 Next, to estimate this sample’s population identity, we can type
 ```
@@ -154,7 +154,7 @@ PCs in OptimizaLLK():
 
 These two values are shown in `stdout` and are useful when visualizing the distance of this sample from populations in step 5.
 
-4	Estimate possible sample contamination
+**4	Estimate possible sample contamination**
 
 For this step, you need to specify the prefix of your:1 index output prefix; 2 step two result output prefix:
 
@@ -165,7 +165,7 @@ For this step, you need to specify the prefix of your:1 index output prefix; 2 s
 
 This would generate the mixing status at the end of stdout out put. The value following fMix is the estimated contamination level.
 
-5	Generate graphical report
+**5	Generate graphical report**
 
 We also provide a set of auxiliary tools to visualize these results. You can find them in ../bin/ directory.
 ```
