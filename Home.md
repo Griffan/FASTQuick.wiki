@@ -28,6 +28,8 @@ It’s a good place to report bugs and usage using github issues: [https://githu
 Alternatively, if you can’t get response or need emergent help, you can also email Fan via fanzhang@umich.edu
 See also FASTQuick FAQs below. 
 
+###Ultra-Fast Speed
+![](https://www.dropbox.com/s/ndmt8157prb7fi6/97C82A09-481C-4B83-ACAC-33F63169A274.png?raw=1)
 ###General Workflow of FASTQuick
  
 ![](https://www.dropbox.com/s/prp6dddgd08293j/workflow1.png?raw=1)
