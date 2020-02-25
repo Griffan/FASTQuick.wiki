@@ -30,9 +30,13 @@ See also FASTQuick FAQs below.
 
 ### Ultra-Fast Speed
 
-Whole process comparison:
+Features comparison with other QC tools:
 
-![](https://www.dropbox.com/s/i487nvpsv3crt6r/Table2.2RunningTImeForWiki.png?raw=1)
+![](https://www.dropbox.com/s/dyq97dqewpziwj0/feature_comparison.jpg?raw=1)
+
+Performance comparison with full-alignment based QC pipeline:
+
+![](https://www.dropbox.com/s/uot4j05fazv1gq4/performance_comparison.jpg?raw=1)
 
 ### General Workflow of FASTQuick
  
@@ -46,7 +50,7 @@ Alternatively, you can directly use
 ```
 git clone https://github.com/Griffan/FASTQuick.git
 ``` 
-to recursively clone the github repo, which is recommended for the reason that you can easily update with new patches and it is library dependency free.
+to clone the GitHub repo, which is recommended for the reason that you can easily update with new patches and it is library dependency-free.
 
 2 Enter the top level or source directory, type:
 
@@ -59,8 +63,6 @@ cd build
 cmake ..
 
 make
-
-(required libraries):http://www.htslib.org/doc/tabix.html
 
 If no error prompted at the end of compiling output on your screen, you can now use example files for a test run.
 
@@ -75,12 +77,11 @@ bash run.test.sh
 ```
 
 If everything goes right, you would see ‘All tests finished successfully.’
-Also, if you are trying to wrap your self a one-stop script to run all the steps, you just need to wrap up them one by one like this test run shell script did.
 
 
 ### A short tutorial of FASTQuick
-We have prepared an example directory and a resource directory for you in the top level source code directory. After you’ve done ‘make’ step, you can enter example directory for test run.
-Before we start, we need several database files. You can either use the ones we prepared in **resource directory** or you can down load from following links(could use `wget url`):
+We have prepared an example directory and a resource directory in the top-level source code directory. After the ‘make’ step, you can enter the example directory for test run.
+Before we start, we need several database files. You can either use the ones we prepared in **resource directory** or you can download them from following links:
 
 [1000 genome hg19 reference]
 (ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/phase2_reference_assembly_sequence/hs37d5.fa.gz)
@@ -88,17 +89,17 @@ Before we start, we need several database files. You can either use the ones we 
 [dbSNP Variant Sites]
 (ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp//technical/reference/dbsnp132_20101103.vcf.gz)
 
-[repeat mask region]
-(ftp://hgdownload.cse.ucsc.edu//apache/htdocs/goldenPath/hg19/bigZips/chromFaMasked.tar.gz)
+[1000 genome strict mask region]
+(ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/release/20130502/supporting/accessible_genome_masks/20141020.strict_mask.whole_genome.bed)
 
 
 **1	Build index** 
 
-Since we are now in example directory, we type:
+Assuming we are now in example directory, we can build index by:
 ```
 src/FASTQuick index --siteVCF hapmap.vcf --dbsnpVCF dbsnp.vcf.gz  --ref hs37d5.fa --mask 20141007.all.strict_mask.fasta --out_prefix NA12878
 ```
-This would generate a bunch of index files starting with prefix “NA12878_reduced_ref”, these files include:
+This would generate a bunch of index files starting with prefix “NA12878.FASTQuick.fa”, these files include:
 ```
 NA12878.FASTQuick.fa.bed
 NA12878.FASTQuick.fa.fai
@@ -128,7 +129,7 @@ src/FASTQuick align  --index_prefix NA12878 --fq_list NA12878.fq.list --out_pref
 
 This would generate files that you needed for analysis, including:
 ```
-NA12878_output.bam
+NA12878_output.Bam
 NA12878_output.EmpCycleDist
 NA12878_output.GCDist
 NA12878_output.InsertSizeTable
@@ -138,66 +139,42 @@ NA12878_output.DepthDist
 NA12878_output.EmpRepDist
 NA12878_output.RawInsertSizeDist
 NA12878_output.AdjustedInsertSizeDist
-NA12878_output.likelihood
+NA12878_output.Likelihood
 NA12878_output.Pileup.gz.tbi
-NA12878_output.summary
+NA12878_output.Summary
 ```
-Most of these files’ names are self-explanatory, and later we would generate a graphical report to help you better understand these result.
+Most of these files’ names are self-explanatory, and later we would generate a graphical report to help you better understand these results.
 
-**3	Estimate population identity**
+**3	Estimate genetic ancestry and contamination**
 
 Next, to estimate this sample’s population identity, we can type
 ```
-src/FASTQuick pop --SVDPrefix resource/hapmap_3.3.b37.dat --Pileup NA12878.Pileup.gz
+src/FASTQuick pop+con --SVDPrefix resource/hapmap_3.3.b37.dat --Pileup NA12878.Pileup.gz
 
 ```
-After it finishes, it would print estimated PC coordinates, PC1, PC2 into stdout, like this:
+After it finishes, FASTQuick will print estimated PC coordinates and contamination level:
 
 ```
-PCs in OptimizaLLK():
-	PC1:0.153434		PC2:-0.0789454
+Estimation from OptimizeHeter:
+Contaminating Sample PC1:-0.623602      PC2:0.57292
+Intended Sample  PC1:-0.036304  PC2:0.0200112
+Alpha:0.0013662
 ```
 
-These two values are shown in `stdout` and are useful when visualizing the distance of this sample from populations in step 5.
+The PC values are used to visualize genetic ancestry in 1000 genome reference panel.
 
-**4	Estimate possible sample contamination**
-
-For this step, you need to specify the prefix of your:1. SVD matrices prefix; 2. step two pileup result:
-
-```
-src/FASTQuick con --SVDPrefix resource/hapmap.dat --Pileup NA12878_output.Pileup.gz --Out test
-
-```
-
-This would generate the mixing status at the end of stdout output. The value following fMix is the estimated contamination level.
+The Alpha value indicates the estimated contamination level.
 
 **5	Generate genetic ancestry report**
 
 We also provide a set of auxiliary tools to visualize these results. You can find them in bin/ directory.
 ```
-perl bin/PCA.plot.pl NA12878_test 0.153434 -0.0789454
+Rscript $(FASTQUICK_HOME)/bin/RPlotScript.R <FASTQuick align out_prefix>  <SVDPrefix> <FASTQuickInstallDir>
 ```
 This would generate a figure looks like this:
  
-![](https://www.dropbox.com/s/2xs8uui8qisz7tt/PCA.png?raw=1)
-Note:this is not a picture for the command we just typed, I will replace this one soon.
+![](https://www.dropbox.com/s/mmpbdfnn97znaws/pc1_2.png?raw=1)
 
-Also, in order to give a brief summary of information generated by step 2, you can type 
-```
-bin/RPlotScript.R [step 2 output prefix]
-```
-to generate summary report of most of the statistics.
-
-
-### Advanced Topic
-
-1	Generate you own selected sites. 
-
-Under certain circumstances, you would probably want to use your own selected variant sites. We also provide you tools in bin directory. If you want to generate randomly selected variant sites, it's recommended that you shuffle the input hapmap vcf file by using linux shuff command.
-
-2      Generate population identity estimation matrices.
-
-The script bin/generate_new_matrix.sh is designed to generate everything you need to replace what you have now in the resource directory. For further details, you may refer the readme of the script: generate_new_matrix.sh
-
+However, the recommended way is to use bin/FASTQuick.sh to do a one-stop analysis, which will generate all the results listed above automatically.
 
 ### FAQ
