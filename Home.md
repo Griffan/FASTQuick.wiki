@@ -6,26 +6,25 @@ Welcome to the FASTQuick wiki!
 - [General Workflow of FASTQuick](#general-workflow-of-fastquick)
 - [FASTQuick Setup](#fastquick-setup)
 - [A short tutorial of FASTQuick](#a-short-tutorial-of-fastquick)
-- [Advanced Topic](#advanced-topic)
 - [FAQ](#faq)
 
 ### FASTQuick Introduction
 
-Quality assessment of sequence data is so important that it lays the foundation for all the analyses carried out thereafter. But comprehensive assessment always requires fully dataset level reads mapping which takes up to hundreds hours for single moderate-depth human sample, hence fast sequencing speed and slow QC speed formed a bottleneck that delays timely feedback to avoid further waste of resource. FASTQuick addresses this problem.
+Quality assessment of sequence data is so important that it lays the foundation for all the analyses carried out thereafter. But comprehensive assessment always requires fully dataset level reads mapping which takes up to hundreds of hours for single moderate-depth human sample, hence fast sequencing speed and slow QC speed formed a bottleneck that delays timely feedback to avoid further waste of resources. FASTQuick addresses this problem.
 
 Key Features:
 * Collect Basic QC related information *rapidly*
-	* Finish QC analysis hundreds times faster than existed tools.
-	* Generate report of Alignment, Quality vs Cycle/Empirical Quality Correlation, Genotype Likelihood, Insert Size Distribution, GC distribution, Depth distribution, Pileup  
-* Estimate possible extent of sample contamination
+	* Finish QC analysis hundreds of times faster than existed tools.
+	* Generate a report of Alignment, Quality vs Cycle/Empirical Quality Correlation, Genotype Likelihood, Insert Size Distribution, GC distribution, Depth distribution, Pileup  
+* Estimate the possible extent of sample contamination
 * Estimate population identity
 
 
-FASTQuick incorporates the alignment, population identification, contamination estimation and variety of QC analysis tool. FASTQuick can run on a user's computer, on an instance in a compute cloud.
+FASTQuick incorporates the alignment, population identification, contamination estimation and variety of QC analysis tools. FASTQuick can run on a user's computer, on an instance in a compute cloud.
 
 ### Getting Help with FASTQuick
-It’s a good place to report bugs and usage using github issues: [https://github.com/Griffan/FASTQuick/issues]
-Alternatively, if you can’t get response or need emergent help, you can also email Fan via fanzhang@umich.edu
+It’s a good place to report bugs and usage using GitHub issues: [https://github.com/Griffan/FASTQuick/issues]
+Alternatively, if you can’t get a response or need emergent help, you can also email Fan via fanzhang@umich.edu
 See also FASTQuick FAQs below. 
 
 ### Ultra-Fast Speed
@@ -80,7 +79,7 @@ If everything goes right, you would see ‘All tests finished successfully.’
 
 
 ### A short tutorial of FASTQuick
-We have prepared an example directory and a resource directory in the top-level source code directory. After the ‘make’ step, you can enter the example directory for test run.
+We have prepared an example directory and a resource directory in the top-level source code directory. After the ‘make’ step, you can enter the example directory for a test run.
 Before we start, we need several database files. You can either use the ones we prepared in **resource directory** or you can download them from following links:
 
 [1000 genome hg19 reference]
@@ -161,7 +160,7 @@ Intended Sample  PC1:-0.036304  PC2:0.0200112
 Alpha:0.0013662
 ```
 
-The PC values are used to visualize genetic ancestry in 1000 genome reference panel.
+The PC values are used to visualize genetic ancestry in the 1000 genome reference panel.
 
 The Alpha value indicates the estimated contamination level.
 
