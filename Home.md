@@ -4,8 +4,8 @@ Welcome to the FASTQuick wiki!
 - [FASTQuick Introduction](#fastquick-introduction)
 - [Getting Help with FASTQuick](#getting-help-with-fastquick)
 - [General Workflow of FASTQuick](#general-workflow-of-fastquick)
-- [FASTQuick Setup](#fastquick-setup)
-- [A short tutorial of FASTQuick](#a-short-tutorial-of-fastquick)
+- [A Short Tutorial of FASTQuick](#a-short-tutorial-of-fastquick)
+- [FASTQuick Manual](#fastquick-manual)
 - [FAQ](#faq)
 
 ### FASTQuick Introduction
@@ -19,13 +19,7 @@ Key Features:
 * Estimate the possible extent of sample contamination
 * Estimate population identity
 
-
 FASTQuick incorporates the alignment, population identification, contamination estimation and variety of QC analysis tools. FASTQuick can run on a user's computer, on an instance in a compute cloud.
-
-### Getting Help with FASTQuick
-It’s a good place to report bugs and usage using GitHub issues: [https://github.com/Griffan/FASTQuick/issues]
-Alternatively, if you can’t get a response or need emergent help, you can also email Fan via fanzhang@umich.edu
-See also FASTQuick FAQs below. 
 
 ### Ultra-Fast Speed
 
@@ -42,43 +36,8 @@ Performance comparison with full-alignment based QC pipeline:
 ![](https://www.dropbox.com/s/prp6dddgd08293j/workflow1.png?raw=1)
 ![](https://www.dropbox.com/s/cf13wiku57xodax/workflow2.png?raw=1)
 
-### FASTQuick Setup
 
-1 You can refer to [https://github.com/Griffan/FASTQuick] or [http://griffan.github.io/FASTQuick/] to download zip source code. 
-Alternatively, you can directly use 
-```
-git clone https://github.com/Griffan/FASTQuick.git
-``` 
-to clone the GitHub repo, which is recommended for the reason that you can easily update with new patches and it is library dependency-free.
-
-2 Enter the top level or source directory, type:
-
-git clone https://github.com/Griffan/FASTQuick.git
-
-mkdir build
-
-cd build
-
-cmake ..
-
-make
-
-If no error prompted at the end of compiling output on your screen, you can now use example files for a test run.
-
-3 Enter the example directory, type
-
-```
-sh run.test.sh
-``` 
-or
-```
-bash run.test.sh
-```
-
-If everything goes right, you would see ‘All tests finished successfully.’
-
-
-### A short tutorial of FASTQuick
+### A Short Tutorial of FASTQuick
 We have prepared an example directory and a resource directory in the top-level source code directory. After the ‘make’ step, you can enter the example directory for a test run.
 Before we start, we need several database files. You can either use the ones we prepared in **resource directory** or you can download them from following links:
 
@@ -175,5 +134,116 @@ This would generate a figure looks like this:
 ![](https://www.dropbox.com/s/mmpbdfnn97znaws/pc1_2.png?raw=1)
 
 However, the recommended way is to use bin/FASTQuick.sh to do a one-stop analysis, which will generate all the results listed above automatically.
+
+### FASTQuick Manual
+
+**index**
+
+    FASTQuick index --siteVCF [hapmap site vcf] --dbsnpVCF [dbsnp site vcf]  --ref [reference fasta]  --flank_len [250] --var_short [9000] --flank_long_len [1000] --var_long [1000] --callableRegion [repeat_mask.fasta] --out_prefix [reduced_ref_index]
+
+Index database sequences, using known variant sites to anchor informative regions.
+
+```
+OPTIONS
+--siteVCF        [String] VCF file with candidate variant sites(if predefinedVCF not specified)
+--predefinedVCF  [String] VCF file with predefined variant sites(if siteVCF not specified)
+--regionList     [String] Bed file with target region list
+--dbsnpVCF       [String] VCF file with dbsnp site 
+--ref            [String] Fasta file with reference genome
+--callableRegion [String] Masked fasta or bed file to specify callable regions 
+--flank_len      [Int] Flanking region length of short-flanking-region variant
+--var_short      [Int] Number of short-flanking-region variant
+--flank_long_len [Int] Flanking region length of long-flanking-region variant
+--var_long       [Int] Number of long-flanking-region variant
+--out_prefix     [String] Prefix of all the output index files
+```
+
+In principle, you can choose any common genetic variants database for --siteVCF; or if you have a specific list of variants, you can specify --predefinedVCF to skip marker selection stage. 
+
+To further simplify this step, we also provided a bundle of resource files with the pre-defined genetic variant list in ${FASTQUICK_HOME}/resource/
+
+**align**
+
+    FASTQuick align --index_prefix [reduced_ref_index] --fq_list [sample’s fastq list file] [--bam_out] [--cal_dup] [--I] --t [2]  --out_prefix [NA12878] --frac_samp [1.0] 
+
+Align short reads 70~300 bp to selected reference region to generate comprehensive quality control related statistics in a very short time.
+
+```    
+OPTIONS 
+--fq_list        [String] Path of fastq file list, format: [path of pair-end 1]\t[path of pair-end 2(optional)]
+--bam_in         [String] Input reads in bam format
+--index_prefix   [String] Input Prefix of all the index files
+--out_prefix     [String] Prefix of variety of output files
+--n              [Float] Maximum edit distance if the value is INT or the fraction of missing alignments given 2% uniform base error rate if FLOAT. In the latter case, the maximum edit distance is automatically chosen for different read lengths. [0.04]
+--o              [Int] Maximum number of gap opens [1]
+--e              [Int] Maximum number of gap extensions, -1 for k-difference mode (disallowing long gaps) [-1]
+--i              [Int] Disallow an indel within INT bp towards the ends [5]
+--d              [Int] Disallow a long deletion within INT bp towards the 3’-end [16]
+--l              [Int] Take the first INT subsequence as seed. If INT is larger than the query sequence, seeding will be disabled. For long reads, this option is typically ranged from 25 to 35 for ‘-k 2’. [32]
+--k              [Int] Maximum edit distance in the seed [2]
+--m              [Int] Maximum entries in the queue [2000000]
+--t              [Int] Number of threads [1]
+--R              [Int] Stop searching when there are >INT equally best hits [30]
+--q              [Int] Quality threshold for read trimming down to 35bp [0]
+--RG             [String] Read group name
+--N              [Bool] Non-iterative mode: search for all n-difference hits
+--NonI           [Bool] Input fastq quality is sanger format 
+--L              [Bool] Log-scaled gap penalty for long deletions 
+--max_isize      [Int] Maximal insert size for a read pair to be considered being mapped properly.[500] 
+--max_occ        [Int] Maximum occurrences of a read for pairing. A read with more occurrences will be treated as a single-end read. Reducing this parameter helps faster pairing. [100000]
+--is_sw          [Bool] Enable Smith-Waterman for the unmapped mate.[True]
+--n_multi        [Int] Maximum hits to output for paired reads.[3]
+--N_multi        [Int] Maximum hits to output for discordant pairs.[10]
+--ap_prior       [Float] Prior of chimeric rate (lower bound)[1.0e-05]
+--force_isize    [Bool] Disable insert size estimate.[False]
+--cal_dup        [Bool] Calculate PCR duplicated reads in all the statistics.[False]
+--frac_samp      [Float] Overall reads downsampling rate.[1]
+```
+This step utilizes an optimized version of BWA to rapidly screen unmap reads without losing sensitivity to potential mismatches on reads.
+
+Each line of fq_list contains the full path of each fastq file. Pair-end fastq files are in the same line and delimited by tab; a single-end fastq file occupies the whole line.
+
+
+**pop+con**
+
+    FASTQuick pop+con --BamFile [sample bam file] --SVDPrefix [SVD resource files prefix] --Reference [reference genome fasta file]
+
+Jointly estimate sample genetic ancestry and contamination rate(same method as in VerifyBAMID2)
+
+```
+OPTIONS
+--SVDPrefix      [String] SVD related files prefix(normally shared by .UD, .mu and .bed files)[Required]
+--BamFile        [String] Bam or Cram file for the sample[Required]
+--Reference      [String] reference file[Required]
+--Seed           [Int] Random number seed(default:12345)
+--NumPC          [Int] Number of Principal Components used in the estimation
+--NumThread      [Int] Set number of threads in likelihood calculation[default:4]
+--FixPC          [String] Specify known PC coordinates for the sample[format PC1:PC2:PC3...]
+--FixAlpha       [Double] Specify known contamination level
+--WithinAncestry [Bool] Enabling withinAncestry assume target sample and contamination source are from the same populations,[default:betweenAncestry] otherwise")
+--KnownAF        [String] A Bed file that provides known allele frequency for each marker, similar behavior with VerifyBamID 1.0
+--Epsilon        [Double] Minimization procedure convergence threshold, usually a trade-off between accuracy and running time[default:1e-10]
+--OutputPileup   [Bool] If output temp pileup file
+--Verbose        [Bool] If print the progress of the method on the screen
+/*To construct SVDPrefix auxiliary files*/
+--RefVCF         [String] Reference panel VCF with genotype information, for the generation of .UD .mu .bed files[Optional]
+``` 
+
+### Generate Final Report
+
+Usage:
+```
+Rscript $(FASTQUICK_HOME)/bin/RPlotScript.R <FASTQuick align out_prefix>  <SVDPrefix> <FASTQuickInstallDir>
+```
+
+Example:
+```
+Rscript $(FASTQUICK_HOME)/bin/RPlotScript.R  FASTQuick_align_out_prefix $(FASTQUICK_HOME)/resource/1000g.phase3.10k.b37.vcf.gz.dat $(FASTQUICK_HOME)
+```
+ 
+### Getting Help with FASTQuick
+It’s a good place to report bugs and usage using GitHub issues: [https://github.com/Griffan/FASTQuick/issues]
+Alternatively, if you can’t get a response or need emergent help, you can also email Fan via fanzhang@umich.edu
+See also FASTQuick FAQs below. 
 
 ### FAQ
